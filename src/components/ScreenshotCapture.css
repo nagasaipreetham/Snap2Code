@@ -1,0 +1,19 @@
+.screenshot-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.3);
+    cursor: crosshair;
+    z-index: 999999;
+}
+
+.screenshot-selection {
+    position: fixed;
+    border: 3px solid #4CAF50;
+    background: rgba(76, 175, 80, 0.1);
+    pointer-events: none;
+    z-index: 1000001;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+}

@@ -1,0 +1,48 @@
+{
+    "manifest_version": 3,
+    "name": "Code Detector",
+    "version": "1.0.0",
+    "description": "Capture and scan code from screen using OCR and AI",
+    "permissions": [
+        "activeTab",
+        "tabs"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "background": {
+        "service_worker": "background.js",
+        "type": "module"
+    },
+    "action": {
+        "default_icon": {
+            "16": "vite.svg",
+            "48": "vite.svg",
+            "128": "vite.svg"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://www.youtube.com/*"
+            ],
+            "js": [
+                "assets/content.js"
+            ],
+            "css": [
+                "assets/content.css"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "assets/*"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ]
+}
