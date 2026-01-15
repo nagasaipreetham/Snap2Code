@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { CodeEditor } from './components/CodeEditor';
 import { ScreenshotCapture } from './components/ScreenshotCapture';
 import { GeminiService } from './services/GeminiService';
-import './App.css';
+import { Camera, AlertCircle, Loader2 } from 'lucide-react';
+import './components.css';
+
 
 function App() {
   const [isCapturing, setIsCapturing] = useState(false);
@@ -56,45 +58,63 @@ function App() {
   };
 
   return (
-    <div className="app">
-      <div className="header">
+    <div className="app-container">
+      {/* Header */}
+      <div className="app-header">
         <h1>Code Detector</h1>
-        <p className="subtitle">Capture and scan code from screen</p>
+        <p>Capture and extract code from your screen</p>
       </div>
 
-      {!detectedCode && !isProcessing && (
-        <div className="scan-section">
-          <button
-            onClick={handleScanClick}
-            disabled={isCapturing}
-            className="scan-btn"
-          >
-            {isCapturing ? 'Select Area...' : '📸 Capture Screenshot'}
-          </button>
-
-          {error && (
-            <div className="error-message">
-              <p>⚠ {error}</p>
-              <p style={{ fontSize: '11px', marginTop: '8px', color: '#999' }}>
-                Press F12 and check the Console tab for detailed error logs
-              </p>
+      {/* Main Content */}
+      <div className="app-content">
+        {!detectedCode && !isProcessing && (
+          <div className="card">
+            <div className="card-header">
+              <h2 className="card-title">Start Scanning</h2>
+              <p className="card-description">Click the button below to capture a screenshot</p>
             </div>
-          )}
-        </div>
-      )}
+            <div className="card-content space-y-4">
+              <button
+                onClick={handleScanClick}
+                disabled={isCapturing}
+                className="btn btn-primary btn-lg w-full"
+              >
+                <Camera size={20} />
+                {isCapturing ? 'Select Area...' : 'Capture Screenshot'}
+              </button>
 
-      {isProcessing && (
-        <div className="scan-section">
-          <div className="processing-indicator">
-            <div className="spinner"></div>
-            <p className="progress-text">{progress}</p>
+              {error && (
+                <div className="error-box">
+                  <div className="error-content">
+                    <AlertCircle size={20} className="error-icon" />
+                    <div>
+                      <p className="error-text">{error}</p>
+                      <p className="error-hint">
+                        Press F12 and check the Console tab for detailed error logs
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {detectedCode && (
-        <CodeEditor code={detectedCode} onScanAgain={handleScanAgain} />
-      )}
+        {isProcessing && (
+          <div className="card">
+            <div className="card-content">
+              <div className="loading-container">
+                <div className="spinner"></div>
+                <p className="loading-text">{progress}</p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {detectedCode && (
+          <CodeEditor code={detectedCode} onScanAgain={handleScanAgain} />
+        )}
+      </div>
 
       {isCapturing && (
         <ScreenshotCapture

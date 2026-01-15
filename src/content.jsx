@@ -1,102 +1,63 @@
-// Content script for YouTube pages - Injects sidebar UI
+// Content script for web pages - Injects floating button and popup UI
 import { createRoot } from 'react-dom/client';
-import { StrictMode } from 'react';
+import { StrictMode, useState } from 'react';
 import App from './App.jsx';
+import { FloatingButton } from './components/FloatingButton.jsx';
 import './index.css';
+import './components.css';
 
-// Create sidebar container
-function createSidebar() {
-    // Check if sidebar already exists
-    if (document.getElementById('code-detector-sidebar')) {
+// Main component that manages the floating button and popup
+function CodeDetectorWidget() {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+        <>
+            <FloatingButton onClick={() => setIsOpen(!isOpen)} isOpen={isOpen} />
+
+            {/* Always render App to preserve state, just hide when closed */}
+            <div className="popup-overlay" style={{ display: isOpen ? 'block' : 'none' }}>
+                <div className="popup-container">
+                    <App />
+                </div>
+            </div>
+        </>
+    );
+}
+
+// Create container for the widget
+function initializeWidget() {
+    // Check if widget already exists
+    if (document.getElementById('code-detector-widget')) {
         return;
     }
 
-    // Create sidebar container
-    const sidebar = document.createElement('div');
-    sidebar.id = 'code-detector-sidebar';
-    sidebar.style.cssText = `
-        position: fixed;
-        top: 0;
-        right: 0;
-        width: 400px;
-        height: 100vh;
-        background: #0d0d0d;
-        border-left: 2px solid #333;
-        z-index: 9999;
-        overflow-y: auto;
-        box-shadow: -4px 0 12px rgba(0, 0, 0, 0.5);
-        transition: transform 0.3s ease;
-    `;
-
-    // Create toggle button
-    const toggleBtn = document.createElement('button');
-    toggleBtn.id = 'code-detector-toggle';
-    toggleBtn.innerHTML = '&lt;&lt;';
-    toggleBtn.style.cssText = `
-        position: fixed;
-        top: 50%;
-        right: 400px;
-        transform: translateY(-50%);
-        width: 30px;
-        height: 60px;
-        background: #1a1a1a;
-        border: 2px solid #333;
-        border-right: none;
-        border-radius: 8px 0 0 8px;
-        color: #e0e0e0;
-        cursor: pointer;
-        z-index: 10000;
-        font-size: 16px;
-        font-weight: bold;
-        transition: all 0.3s ease;
-    `;
-
-    let isCollapsed = false;
-    toggleBtn.addEventListener('click', () => {
-        isCollapsed = !isCollapsed;
-        if (isCollapsed) {
-            sidebar.style.transform = 'translateX(400px)';
-            toggleBtn.style.right = '0px';
-            toggleBtn.innerHTML = '&gt;&gt;';
-        } else {
-            sidebar.style.transform = 'translateX(0)';
-            toggleBtn.style.right = '400px';
-            toggleBtn.innerHTML = '&lt;&lt;';
-        }
-    });
-
-    // Create root div for React
-    const root = document.createElement('div');
-    root.id = 'code-detector-root';
-    sidebar.appendChild(root);
-
-    // Append to body
-    document.body.appendChild(sidebar);
-    document.body.appendChild(toggleBtn);
+    // Create widget container
+    const widgetContainer = document.createElement('div');
+    widgetContainer.id = 'code-detector-widget';
+    document.body.appendChild(widgetContainer);
 
     // Render React app
-    const reactRoot = createRoot(root);
+    const reactRoot = createRoot(widgetContainer);
     reactRoot.render(
         <StrictMode>
-            <App />
+            <CodeDetectorWidget />
         </StrictMode>
     );
 }
 
 // Initialize when page loads
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', createSidebar);
+    document.addEventListener('DOMContentLoaded', initializeWidget);
 } else {
-    createSidebar();
+    initializeWidget();
 }
 
-// Also listen for YouTube's dynamic page changes
+// Also listen for dynamic page changes (SPA navigation)
 let lastUrl = location.href;
 new MutationObserver(() => {
     const url = location.href;
     if (url !== lastUrl) {
         lastUrl = url;
-        // Recreate sidebar on navigation
-        setTimeout(createSidebar, 1000);
+        setTimeout(initializeWidget, 1000);
     }
 }).observe(document, { subtree: true, childList: true });

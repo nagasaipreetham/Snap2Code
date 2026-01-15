@@ -1,0 +1,40 @@
+﻿[36mvite v7.3.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32mÔ£ô[39m 1065 modules transformed.
+node.exe : [31mÔ£ù[39m Build 
+failed in 2.02s
+At C:\Program 
+Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : Not 
+   Specified: ([31mÔ£ù[39m Bui  
+  ld failed in 2.02s:String) []   
+ , RemoteException
+    + FullyQualifiedErrorId : Nat 
+   iveCommandError
+ 
+[31merror during build:
+[31mCould not resolve 
+"./components.css" from "src/compo
+nents/CodeEditor.jsx"[31m
+file: [36mD:/my projects/code_det
+ector/src/components/CodeEditor.js
+x[31m
+    at getRollupError (file:///D:/
+my%20projects/code_detector/node_m
+odules/rollup/dist/es/shared/parse
+Ast.js:401:41)
+    at error (file:///D:/my%20proj
+ects/code_detector/node_modules/ro
+llup/dist/es/shared/parseAst.js:39
+7:42)
+    at ModuleLoader.handleInvalidR
+esolvedId (file:///D:/my%20project
+s/code_detector/node_modules/rollu
+p/dist/es/shared/node-entry.js:217
+10:24)
+    at file:///D:/my%20projects/co
+de_detector/node_modules/rollup/di
+st/es/shared/node-entry.js:21670:2
+6[39m
