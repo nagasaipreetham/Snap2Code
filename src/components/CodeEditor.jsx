@@ -55,19 +55,48 @@ export function CodeEditor({ code, onScanAgain }) {
             <div className="monaco-container">
                 <Editor
                     height="400px"
+                    defaultLanguage="javascript"
                     language={language}
                     value={code}
-                    theme="vs-dark"
+                    theme="custom-dark"
+                    beforeMount={(monaco) => {
+                        monaco.editor.defineTheme('custom-dark', {
+                            base: 'vs-dark',
+                            inherit: true,
+                            rules: [
+                                { token: 'keyword', foreground: '569CD6' }, // Blue
+                                { token: 'identifier', foreground: '9CDCFE' }, // Light Blue
+                                { token: 'type', foreground: '4EC9B0' }, // Teal
+                                { token: 'string', foreground: 'CE9178' }, // Orange
+                                { token: 'number', foreground: 'B5CEA8' }, // Green-hued
+                                { token: 'comment', foreground: '6A9955' }, // Green
+                                { token: 'delimiter', foreground: 'd4d4d4' },
+                            ],
+                            colors: {
+                                'editor.background': '#0e0e0e',
+                                'editor.foreground': '#d4d4d4',
+                                'editor.lineHighlightBackground': '#181818', // Subtle highlight
+                                'editorLineNumber.foreground': '#858585',
+                                'editorIndentGuide.background': '#333333',
+                                'editorIndentGuide.activeBackground': '#569cd6',
+                                'editorBracketMatch.background': '#0d0d0d00', // Transparent
+                                'editorBracketMatch.border': '#569cd6', // Blue border
+                            }
+                        });
+                    }}
+                    onMount={(editor, monaco) => {
+                        monaco.editor.setTheme('custom-dark');
+                    }}
                     loading={
                         <textarea
                             style={{
                                 width: '100%',
                                 height: '400px',
-                                backgroundColor: '#1e1e1e',
+                                backgroundColor: '#0e0e0e',
                                 color: '#d4d4d4',
                                 fontFamily: 'Consolas, "Courier New", monospace',
-                                fontSize: '14px',
-                                padding: '16px',
+                                fontSize: '15px',
+                                padding: '20px',
                                 border: 'none',
                                 resize: 'none',
                                 outline: 'none'
@@ -79,12 +108,24 @@ export function CodeEditor({ code, onScanAgain }) {
                     options={{
                         readOnly: true,
                         minimap: { enabled: false },
-                        fontSize: 14,
+                        fontSize: 15,
+                        fontFamily: 'Consolas, "Courier New", monospace',
                         lineNumbers: 'on',
                         scrollBeyondLastLine: false,
                         automaticLayout: true,
                         wordWrap: 'on',
-                        padding: { top: 16, bottom: 16 }
+                        padding: { top: 20, bottom: 20 },
+                        bracketPairColorization: {
+                            enabled: true,
+                        },
+                        guides: {
+                            bracketPairs: true,
+                            indentation: true
+                        },
+                        renderLineHighlight: 'none',
+                        smoothScrolling: true,
+                        cursorBlinking: 'smooth',
+                        cursorSmoothCaretAnimation: 'on'
                     }}
                 />
             </div>
