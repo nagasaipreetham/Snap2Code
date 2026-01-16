@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && npm run copy-files",
-    "copy-files": "powershell -Command \"Copy-Item public/manifest.json dist/ -Force; Copy-Item public/vite.svg dist/ -Force\"",
+    "copy-files": "powershell -Command \"Copy-Item public/manifest.json dist/ -Force; Copy-Item public/icon.png dist/ -Force\"",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "zip": "powershell -Command \"Compress-Archive -Path dist/* -DestinationPath extension.zip -Force\""
   },
   "dependencies": {
     "@google/genai": "^1.35.0",

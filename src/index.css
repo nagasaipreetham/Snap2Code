@@ -1,11 +1,7 @@
-/* Reset and Base Styles */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
 
-:root {
+/* Reset and Base Styles - Scoped to Widget */
+#code-detector-widget {
   /* Color Palette - Dark Theme */
   --bg-primary: #0a0a0a;
   --bg-secondary: #141414;
@@ -38,33 +34,42 @@
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-full: 9999px;
-}
 
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-  background: var(--bg-primary);
+  /* Body styles applied to container */
+  font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  font-size: 1.05rem;
+  /* Increased size slightly */
   color: var(--text-primary);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-align: left;
+  /* Reset alignment */
 }
 
-/* Scrollbar Styling */
-::-webkit-scrollbar {
+/* Reset box-sizing only for widget children */
+:where(#code-detector-widget) * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Scrollbar Styling - Scoped */
+#code-detector-widget ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
-::-webkit-scrollbar-track {
+#code-detector-widget ::-webkit-scrollbar-track {
   background: var(--bg-secondary);
 }
 
-::-webkit-scrollbar-thumb {
+#code-detector-widget ::-webkit-scrollbar-thumb {
   background: var(--accent-secondary);
   border-radius: var(--radius-sm);
 }
 
-::-webkit-scrollbar-thumb:hover {
+#code-detector-widget ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-hover);
 }
 

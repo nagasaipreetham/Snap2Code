@@ -47,7 +47,7 @@
   padding: 0.5rem 0.75rem;
   background: var(--bg-secondary);
   color: var(--text-primary);
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 500;
   border-radius: var(--radius-md);
   white-space: nowrap;
@@ -107,14 +107,14 @@
 }
 
 .app-header h1 {
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 0.25rem;
   color: var(--text-primary);
 }
 
 .app-header p {
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--text-secondary);
 }
 
@@ -138,14 +138,14 @@
 }
 
 .card-title {
-  font-size: 1.125rem;
+  font-size: 1.3rem;
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 0.25rem;
 }
 
 .card-description {
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--text-secondary);
 }
 
@@ -160,7 +160,7 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0.625rem 1rem;
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 500;
   border-radius: var(--radius-md);
   cursor: pointer;
@@ -213,13 +213,13 @@
 .btn-lg {
   height: 3rem;
   padding: 0 2rem;
-  font-size: 1rem;
+  font-size: 1.125rem;
 }
 
 .btn-sm {
   height: 2.25rem;
   padding: 0 0.75rem;
-  font-size: 0.8125rem;
+  font-size: 0.9rem;
 }
 
 .btn-icon {
@@ -250,13 +250,13 @@
 
 .error-text {
   flex: 1;
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--error);
 }
 
 .error-hint {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--text-muted);
   margin-top: 0.5rem;
 }
@@ -281,7 +281,7 @@
 }
 
 .loading-text {
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--text-secondary);
   font-style: italic;
 }
@@ -348,15 +348,15 @@
 }
 
 .text-lg {
-  font-size: 1.125rem;
+  font-size: 1.25rem;
 }
 
 .text-sm {
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 
 .text-xs {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
 }
 
 .font-medium {
